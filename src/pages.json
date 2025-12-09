@@ -1,0 +1,175 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "首页"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/register/register",
+			"style": {
+				"navigationBarTitleText": "注册"
+			}
+		},
+		{
+			"path": "pages/user/real-name-auth",
+			"style": {
+				"navigationBarTitleText": "实名认证"
+			}
+		},
+		{
+			"path": "pages/finance/recharge",
+			"style": {
+				"navigationBarTitleText": "充值"
+			}
+		},
+		{
+			"path": "pages/finance/reimbursement",
+			"style": {
+				"navigationBarTitleText": "报账管理"
+			}
+		},
+		{
+			"path": "pages/finance/purchase-history",
+			"style": {
+				"navigationBarTitleText": "消费记录"
+			}
+		},
+		{
+			"path": "pages/finance/withdraw",
+			"style": {
+				"navigationBarTitleText": "收入提现"
+			}
+		},
+		{
+			"path": "pages/game/game-list",
+			"style": {
+				"navigationBarTitleText": "热门游戏"
+			}
+		},
+		{
+			"path": "pages/game/coach-list",
+			"style": {
+				"navigationBarTitleText": "教练/服务"
+			}
+		},
+		{
+			"path": "pages/game/order-create",
+			"style": {
+				"navigationBarTitleText": "创建订单"
+			}
+		},
+		{
+			"path": "pages/game/order-detail",
+			"style": {
+				"navigationBarTitleText": "订单详情"
+			}
+		},
+		{
+			"path": "pages/game/order-taker-list",
+			"style": {
+				"navigationBarTitleText": "我的订单"
+			}
+		},
+		{
+			"path": "pages/user/profile",
+			"style": {
+				"navigationBarTitleText": "个人空间"
+			}
+		},
+		{
+			"path": "pages/product/detail",
+			"style": {
+				"navigationBarTitleText": "商品详情"
+			}
+		},
+		{
+			"path": "pages/product/manage",
+			"style": {
+				"navigationBarTitleText": "商品管理"
+			}
+		},
+		{
+			"path": "pages/product/qrcode",
+			"style": {
+				"navigationBarTitleText": "商品二维码"
+			}
+		},
+		{
+			"path": "pages/admin/order-taker-manage",
+			"style": {
+				"navigationBarTitleText": "接单员管理"
+			}
+		},
+		{
+			"path": "pages/admin/change-password",
+			"style": {
+				"navigationBarTitleText": "修改密码"
+			}
+		},
+		{
+			"path": "pages/admin/sub-admin-manage",
+			"style": {
+				"navigationBarTitleText": "二级管理员管理"
+			}
+		},
+		{
+			"path": "pages/admin/module-visibility",
+			"style": {
+				"navigationBarTitleText": "首页板块显示设置"
+			}
+		},
+		{
+			"path": "pages/admin/customer-service-config",
+			"style": {
+				"navigationBarTitleText": "客服信息配置"
+			}
+		},
+		{
+			"path": "pages/admin/order-taker-level-delay-config",
+			"style": {
+				"navigationBarTitleText": "接单员等级时间差配置"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "电竞服务平台",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"tabBar": {
+		"color": "#7A7E83",
+		"selectedColor": "#667eea",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home-active.png",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/finance/recharge",
+				"iconPath": "static/tabbar/finance.png",
+				"selectedIconPath": "static/tabbar/finance-active.png",
+				"text": "充值"
+			},
+			{
+				"pagePath": "pages/user/profile",
+				"iconPath": "static/tabbar/profile.png",
+				"selectedIconPath": "static/tabbar/profile-active.png",
+				"text": "我的"
+			}
+		]
+	}
+}

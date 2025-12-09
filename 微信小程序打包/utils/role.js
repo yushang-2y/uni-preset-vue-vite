@@ -1,0 +1,1 @@
+"use strict";const R=require("./constants.js");exports.getRoleName=function(E){return{[R.USER_ROLES.ADMIN]:"一级管理员",[R.USER_ROLES.SUB_ADMIN]:"二级管理员",[R.USER_ROLES.MANAGER]:"管理层",[R.USER_ROLES.ORDER_TAKER]:"接单员",[R.USER_ROLES.CUSTOMER]:"客户"}[E]||"未知角色"};

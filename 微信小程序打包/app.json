@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/user/real-name-auth",
+    "pages/finance/recharge",
+    "pages/finance/reimbursement",
+    "pages/finance/purchase-history",
+    "pages/game/game-list",
+    "pages/game/coach-list",
+    "pages/game/order-create",
+    "pages/game/order-detail",
+    "pages/game/order-taker-list",
+    "pages/user/profile",
+    "pages/product/detail",
+    "pages/product/manage",
+    "pages/product/qrcode",
+    "pages/admin/order-taker-manage",
+    "pages/admin/change-password",
+    "pages/admin/sub-admin-manage",
+    "pages/admin/module-visibility"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "电竞服务平台",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#667eea",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/finance/recharge",
+        "iconPath": "static/tabbar/finance.png",
+        "selectedIconPath": "static/tabbar/finance-active.png",
+        "text": "充值"
+      },
+      {
+        "pagePath": "pages/user/profile",
+        "iconPath": "static/tabbar/profile.png",
+        "selectedIconPath": "static/tabbar/profile-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {}
+}

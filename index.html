@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' && (CSS.supports('top: env(a)') ||
+        CSS.supports('top: constant(a)'))
+      document.write(
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0' +
+        (coverSupport ? ', viewport-fit=cover' : '') + '" />')
+    </script>
+    <title></title>
+    <!--preload-links-->
+    <!--app-context-->
+  </head>
+  <body>
+    <div id="app"><!--app-html--></div>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      // 为tabbar图片添加alt属性的辅助函数
+      function addTabbarAltAttributes() {
+        const tabbarImages = document.querySelectorAll('.uni-tabbar img, .uni-tabbar__icon img, [class*="tabbar"] img')
+        const tabbarTexts = document.querySelectorAll('.uni-tabbar__text, [class*="tabbar"] [class*="text"]')
+        
+        tabbarImages.forEach((img, index) => {
+          if (!img.getAttribute('alt') && !img.getAttribute('title')) {
+            // 尝试从对应的文本获取标签
+            let altText = ''
+            if (tabbarTexts[index]) {
+              altText = tabbarTexts[index].textContent.trim()
+            }
+            
+            // 根据图片路径推断alt文本
+            const src = img.getAttribute('src') || ''
+            let alt = ''
+            
+            if (src.includes('home')) {
+              alt = '首页'
+            } else if (src.includes('finance')) {
+              alt = '充值'
+            } else if (src.includes('profile')) {
+              alt = '我的'
+            } else {
+              alt = altText || '标签栏图标'
+            }
+            
+            img.setAttribute('alt', alt)
+            img.setAttribute('title', alt)
+          }
+        })
+      }
+      
+      // 页面加载完成后执行
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+          setTimeout(addTabbarAltAttributes, 500)
+        })
+      } else {
+        setTimeout(addTabbarAltAttributes, 500)
+      }
+      
+      // 使用MutationObserver监听DOM变化，确保动态添加的tabbar也能被修复
+      if (window.MutationObserver) {
+        const observer = new MutationObserver(function(mutations) {
+          addTabbarAltAttributes()
+        })
+        
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        })
+      }
+    </script>
+  </body>
+</html>

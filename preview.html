@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电竞 - 效果预览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 32px;
+            padding: 20px 0;
+        }
+
+        .page-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .phone-frame {
+            width: 375px;
+            max-width: 100%;
+            height: 812px;
+            max-height: 90vh;
+            background: #000;
+            border-radius: 30px;
+            padding: 10px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            border-radius: 20px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .status-bar {
+            height: 44px;
+            background: #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .nav-bar {
+            height: 44px;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .content {
+            padding: 15px;
+            padding-bottom: 60px;
+            min-height: calc(100% - 88px);
+        }
+
+        .products-section, .ranking-section {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .manage-btn {
+            font-size: 14px;
+            color: #667eea;
+            padding: 5px 15px;
+            border: 1px solid #667eea;
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .product-item {
+            background: #f5f5f5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .product-info {
+            padding: 10px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #667eea;
+            font-weight: bold;
+            display: block;
+        }
+
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        .ranking-item.top-one {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        }
+
+        .rank-number {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .crown {
+            font-size: 20px;
+        }
+
+        .rank {
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .ranking-item.top-one .rank {
+            color: #fff;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .username {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .ranking-item.top-one .username {
+            color: #fff;
+        }
+
+        .title-badge {
+            display: inline-block;
+            margin-left: 5px;
+            padding: 2px 8px;
+            background: #ff6b6b;
+            color: white;
+            font-size: 10px;
+            border-radius: 4px;
+        }
+
+        .amount {
+            font-size: 12px;
+            color: #666;
+            display: block;
+        }
+
+        .ranking-item.top-one .amount {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .user-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .username {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .role {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .star-coins {
+            text-align: right;
+        }
+
+        .coins-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .coins-amount {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .login-form {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 20px;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-item {
+            margin-bottom: 20px;
+        }
+
+        .input {
+            width: 100%;
+            height: 44px;
+            padding: 0 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 44px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .menu-section {
+            background: white;
+            border-radius: 15px;
+            padding: 10px 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-icon {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        .menu-text {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .menu-arrow {
+            font-size: 16px;
+            color: #999;
+        }
+
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: white;
+            display: flex;
+            border-top: 1px solid #e0e0e0;
+            z-index: 10;
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #7A7E83;
+        }
+
+        .tab-item.active {
+            color: #667eea;
+        }
+
+        .tab-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .product-item-row {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-image-small {
+            width: 75px;
+            height: 75px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            flex-shrink: 0;
+        }
+
+        .product-info-full {
+            flex: 1;
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 5px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .add-btn {
+            padding: 8px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>电竞 - 小程序效果预览</h1>
+
+        <div class="page-preview">
+            <div class="page-title">首页 - 暗区突围 / 三角洲板块</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>12:01</span>
+                        <span>5G 76%</span>
+                    </div>
+                    <div class="nav-bar">首页</div>
+                    <div class="content">
+                        <!-- 顶部业务板块切换 -->
+                        <div style="display:flex;background:#fff;border-radius:15px;overflow:hidden;margin-bottom:10px;">
+                            <div style="flex:1;text-align:center;padding:10px 0;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;font-size:14px;">
+                                暗区突围板块
+                            </div>
+                            <div style="flex:1;text-align:center;padding:10px 0;background:#f5f5f5;color:#666;font-size:14px;">
+                                三角洲板块
+                            </div>
+                        </div>
+
+                        <!-- 暗区突围板块：仅商品展示 -->
+                        <div class="products-section">
+                            <div class="section-header">
+                                <div class="section-title">商品展示</div>
+                                <div class="manage-btn">管理</div>
+                            </div>
+                            <div class="products-grid">
+                                <div class="product-item">
+                                    <div class="product-image">商品图片</div>
+                                    <div class="product-info">
+                                        <span class="product-name">陪练</span>
+                                        <span class="product-price">棠币 100</span>
+                                    </div>
+                                </div>
+                                <div class="product-item">
+                                    <div class="product-image">商品图片</div>
+                                    <div class="product-info">
+                                        <span class="product-name">上分</span>
+                                        <span class="product-price">棠币 150</span>
+                                    </div>
+                                </div>
+                                <div class="product-item">
+                                    <div class="product-image">商品图片</div>
+                                    <div class="product-info">
+                                        <span class="product-name">训练</span>
+                                        <span class="product-price">棠币 80</span>
+                                    </div>
+                                </div>
+                                <div class="product-item">
+                                    <div class="product-image">商品图片</div>
+                                    <div class="product-info">
+                                        <span class="product-name">电竞教练服务</span>
+                                        <span class="product-price">棠币 200</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 说明：公示板块（消费排行 / 接单员排行）已从首页独立出去，此处只展示商品板块效果 -->
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item active">
+                            <div class="tab-icon">🏠</div>
+                            <div>首页</div>
+                        </div>
+                        <div class="tab-item">
+                            <div class="tab-icon">💰</div>
+                            <div>充值</div>
+                        </div>
+                        <div class="tab-item">
+                            <div class="tab-icon">👤</div>
+                            <div>我的</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-preview">
+            <div class="page-title">个人空间 - 登录与功能</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>12:01</span>
+                        <span>5G 76%</span>
+                    </div>
+                    <div class="nav-bar">个人空间</div>
+                    <div class="content">
+                        <div class="user-card">
+                            <div class="user-info">
+                                <div class="avatar">👤</div>
+                                <div class="user-details">
+                                    <span class="username">admin1</span>
+                                    <span class="role">一级管理员</span>
+                                </div>
+                            </div>
+                            <div class="star-coins">
+                                <span class="coins-label">棠币</span>
+                                <span class="coins-amount">1000</span>
+                            </div>
+                        </div>
+
+                        <div class="menu-section">
+                            <div class="menu-item">
+                                <span class="menu-icon">💰</span>
+                                <span class="menu-text">充值</span>
+                                <span class="menu-arrow">></span>
+                            </div>
+                            <div class="menu-item">
+                                <span class="menu-icon">📊</span>
+                                <span class="menu-text">消费记录</span>
+                                <span class="menu-arrow">></span>
+                            </div>
+                            <div class="menu-item">
+                                <span class="menu-icon">📦</span>
+                                <span class="menu-text">商品管理</span>
+                                <span class="menu-arrow">></span>
+                            </div>
+                            <div class="menu-item">
+                                <span class="menu-icon">👥</span>
+                                <span class="menu-text">接单员管理</span>
+                                <span class="menu-arrow">></span>
+                            </div>
+                            <div class="menu-item">
+                                <span class="menu-icon">🧑‍💼</span>
+                                <span class="menu-text">二级管理员管理</span>
+                                <span class="menu-arrow">></span>
+                            </div>
+                            <div class="menu-item">
+                                <span class="menu-icon">🛰</span>
+                                <span class="menu-text">首页板块显示设置</span>
+                                <span class="menu-arrow">></span>
+                            </div>
+                            <div class="menu-item">
+                                <span class="menu-icon">🔒</span>
+                                <span class="menu-text">修改密码</span>
+                                <span class="menu-arrow">></span>
+                            </div>
+                            <div class="menu-item">
+                                <span class="menu-icon">🚪</span>
+                                <span class="menu-text">退出登录</span>
+                                <span class="menu-arrow">></span>
+                            </div>
+                        </div>
+
+                        <div class="login-form" style="margin-top: 20px;">
+                            <div class="login-title">登录</div>
+                            <div class="form-item">
+                                <input type="text" class="input" placeholder="请输入用户名/手机号">
+                            </div>
+                            <div class="form-item">
+                                <input type="password" class="input" placeholder="请输入密码">
+                            </div>
+                            <button class="login-btn">登录</button>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <div class="tab-icon">🏠</div>
+                            <div>首页</div>
+                        </div>
+                        <div class="tab-item">
+                            <div class="tab-icon">💰</div>
+                            <div>充值</div>
+                        </div>
+                        <div class="tab-item active">
+                            <div class="tab-icon">👤</div>
+                            <div>我的</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-preview">
+            <div class="page-title">商品管理 - 管理员功能</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>12:01</span>
+                        <span>5G 76%</span>
+                    </div>
+                    <div class="nav-bar">商品管理</div>
+                    <div class="content">
+                        <div class="header">
+                            <div class="title">商品管理</div>
+                            <button class="add-btn">添加商品</button>
+                        </div>
+
+                        <div class="product-list">
+                            <div class="product-item-row">
+                                <div class="product-image-small"></div>
+                                <div class="product-info-full">
+                                    <div class="product-name">陪练</div>
+                                    <div class="product-price">棠币 100</div>
+                                    <div style="font-size: 12px; color: #666; margin-top: 5px;">专业陪练服务，快速上分</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="edit-btn">编辑</button>
+                                    <button class="delete-btn">删除</button>
+                                </div>
+                            </div>
+                            <div class="product-item-row">
+                                <div class="product-image-small"></div>
+                                <div class="product-info-full">
+                                    <div class="product-name">上分</div>
+                                    <div class="product-price">棠币 150</div>
+                                    <div style="font-size: 12px; color: #666; margin-top: 5px;">一对一指导，稳定上分</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="edit-btn">编辑</button>
+                                    <button class="delete-btn">删除</button>
+                                </div>
+                            </div>
+                            <div class="product-item-row">
+                                <div class="product-image-small"></div>
+                                <div class="product-info-full">
+                                    <div class="product-name">训练</div>
+                                    <div class="product-price">棠币 80</div>
+                                    <div style="font-size: 12px; color: #666; margin-top: 5px;">战术训练，提升技巧</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="edit-btn">编辑</button>
+                                    <button class="delete-btn">删除</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 二级管理员管理预览 -->
+        <div class="page-preview">
+            <div class="page-title">二级管理员管理 - 搜索功能</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>12:01</span>
+                        <span>5G 76%</span>
+                    </div>
+                    <div class="nav-bar">二级管理员管理</div>
+                    <div class="content">
+                        <div class="tip" style="font-size:12px;color:#666;margin-bottom:10px;">
+                            说明：二级管理员由一级管理员创建，拥有原管理员业务权限，但不能管理一级管理员。
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                            <input 
+                                class="input" 
+                                style="flex:1;border-radius:20px;" 
+                                placeholder="请输入用户名关键字搜索"
+                            />
+                            <button class="login-btn" style="width:auto;padding:0 12px;margin:0;font-size:12px;">搜索</button>
+                            <button class="login-btn" style="width:auto;padding:0 12px;margin:0;font-size:12px;background:#f5f5f5;color:#666;">
+                                重置
+                            </button>
+                        </div>
+
+                        <div class="product-list">
+                            <div class="product-item-row">
+                                <div class="product-info-full">
+                                    <div class="product-name">sub_admin_01</div>
+                                    <div style="font-size:12px;color:#666;">二级管理员</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="delete-btn">删除</button>
+                                </div>
+                            </div>
+                            <div class="product-item-row">
+                                <div class="product-info-full">
+                                    <div class="product-name">sub_admin_02</div>
+                                    <div style="font-size:12px;color:#666;">二级管理员</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="delete-btn">删除</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-preview">
+            <div class="page-title">商品详情 - 购买页面</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>12:01</span>
+                        <span>5G 76%</span>
+                    </div>
+                    <div class="nav-bar">商品详情</div>
+                    <div class="content" style="padding-bottom: 80px;">
+                        <div style="width: 100%; height: 250px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: white;">
+                            商品图片
+                        </div>
+                        <div style="background: white; border-radius: 10px; padding: 15px; margin-bottom: 15px;">
+                            <div style="font-size: 20px; font-weight: bold; color: #333; margin-bottom: 10px;">陪练</div>
+                            <div style="font-size: 24px; color: #667eea; font-weight: bold;">棠币 100</div>
+                        </div>
+                        <div style="background: white; border-radius: 10px; padding: 15px; margin-bottom: 15px;">
+                            <div style="font-size: 16px; font-weight: bold; color: #333; margin-bottom: 10px;">商品描述</div>
+                            <div style="font-size: 14px; color: #666; line-height: 1.6;">
+                                专业陪练服务，提供一对一指导，帮助您快速提升游戏技能和段位。我们的教练都是经验丰富的职业玩家，能够根据您的实际情况制定专属训练计划。
+                            </div>
+                        </div>
+                    </div>
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 15px; background: white; border-top: 1px solid #e0e0e0; z-index: 10;">
+                        <button class="login-btn" style="width: 100%; margin: 0;">立即购买</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 简单的交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 按钮点击效果
+            const buttons = document.querySelectorAll('button, .manage-btn, .menu-item, .product-item');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // 添加点击反馈
+                    this.style.opacity = '0.7';
+                    setTimeout(() => {
+                        this.style.opacity = '1';
+                    }, 150);
+                    
+                    // 显示提示
+                    const text = this.textContent || this.innerText || '';
+                    if (text.includes('登录') || text.includes('购买')) {
+                        alert('这是预览页面，实际功能需要在小程序中体验');
+                    }
+                });
+            });
+            
+            // 输入框焦点效果
+            const inputs = document.querySelectorAll('.input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = '#667eea';
+                });
+                input.addEventListener('blur', function() {
+                    this.style.borderColor = '#e0e0e0';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
